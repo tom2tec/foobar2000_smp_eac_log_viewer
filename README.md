@@ -79,6 +79,8 @@ Development checks performed for version 1.2.6 included JavaScript syntax valida
 
 When changing the script, test it in foobar2000 against representative EAC and DR logs, including successful and error-containing EAC logs, missing logs, multiple matching logs, metadata changes to the displayed and unrelated tracks, and files stored on a reachable network share.
 
+This script is dedicated to my cat.
+
 License
 
 This project is licensed under the MIT License. See LICENSE.
