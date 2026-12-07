@@ -1,9 +1,9 @@
 // ==================================================
 // EAC + DR Log Viewer - DUI Theme
-// Version: 1.2.5
+// Version: 1.2.6
 // Author: tom2tec (using ChatGPT)
 // Copyright: © 2026 audio-file.org
-// Change: Removed redundant color checks in on_paint for headers/summary lines
+// Change: Refresh the displayed log when its track's metadata changes
 // License: MIT
 // Platform: Windows only
 // ==================================================
@@ -231,10 +231,10 @@ function on_mouse_wheel(step) {
 // ------------------------------
 // Refresh logic
 // ------------------------------
-function refresh() {
+function refresh(force) {
     let metadb = fb.IsPlaying ? fb.GetNowPlaying() : fb.GetFocusItem();
     if (!metadb) return;
-    if (g_metadb && g_metadb.Path === metadb.Path) return;
+    if (!force && g_metadb && g_metadb.Path === metadb.Path) return;
 
     g_metadb = metadb;
     loadLog(metadb);
@@ -243,6 +243,17 @@ function refresh() {
 
 function on_playback_new_track() { refresh(); }
 function on_item_focus_change() { refresh(); }
-function on_metadb_changed() { refresh(); }
+
+// Refresh only when the metadata change affects the track currently displayed.
+function on_metadb_changed(handle_list) {
+    if (!g_metadb || !handle_list) return;
+
+    for (let i = 0; i < handle_list.Count; i++) {
+        if (handle_list[i].Path === g_metadb.Path) {
+            refresh(true);
+            return;
+        }
+    }
+}
 
 refresh();
